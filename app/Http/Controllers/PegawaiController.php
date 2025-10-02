@@ -7,31 +7,31 @@ use Carbon\Carbon;
 
 class PegawaiController extends Controller
 {
-    public function index(){
-        $data['employee_name']    = 'Neysa Zefanya';
-        $data['age']              = 19;
-        $data['position']         = 'Manager';
-        $data['skills']           = [
-            'Leadership',
-            'Komunikasi Efektif',
-            'Manajemen Proyek',
-            'Analisis Bisnis',
-            'Coaching & Mentoring'
-        ];
+    public function index()
+    {
+        // Data pegawai
+        $data['employee_name']    = 'Intan Lestari Widiyanti';
+        $data['birth_date']       = Carbon::create(2005,8, 1); // contoh tanggal lahir
+        $data['position']         = 'Data Analyst';
+        $data['skills']           = ['Excel', 'SQL', 'Python', 'Power BI', 'Statistics'];
+        $data['join_date']        = Carbon::create(2022, 3, 1);
+        $data['salary']           = 7500000;
+        $data['career_goal']      = 'Menjadi Head of Data di perusahaan besar';
 
-        $data['join_date'] = '2023-01-01 09:00:00';
+        // Hitung usia
+        $data['age'] = $data['birth_date']->age;
 
-        $join = Carbon::parse($data['join_date']);
-        $now  = Carbon::now();
-        $diff = $join->diff($now);
+        // Hitung lama bekerja (hari)
+        $data['working_duration'] = $data['join_date']->diffInDays(Carbon::now());
 
-        $data['working_duration'] = $diff->y . ' tahun ' . $diff->m . ' bulan ' . $diff->d . ' hari';
+        // Tentukan status
+        if ($data['working_duration'] < 730) {
+            $data['status'] = "Masih pegawai baru, tingkatkan pengalaman kerja!";
+        } else {
+            $data['status'] = "Sudah senior, jadilah teladan bagi rekan kerja!";
+        }
 
-        $data['salary']           = 'Rp. 100.000.000';
-        $data['career_goal']      = 'Menjadi General Manager yang inspiratif dan membawa tim mencapai target perusahaan.';
-
-        $data['photo'] = 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&q=80';
-
+        // Kirim ke view
         return view('pegawai', $data);
     }
 }
