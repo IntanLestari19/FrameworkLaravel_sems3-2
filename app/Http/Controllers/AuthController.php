@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -8,79 +7,65 @@ class AuthController extends Controller
 {
     public function index()
     {
-        return view('login-form');
+        return view('login-form-admin');
     }
     public function login(Request $request)
     {
-        // cek isset sesuai soal
-        if (!isset($request->username) || !isset($request->password)) {
-            return back()->with('error', 'Username dan Password harus diisi!');
-        }
-        // Validasi isi (boleh pakai validate Laravel juga)
-        $validated = $request->validate([
+        $request->validate([
             'username' => 'required',
-            'password' => ['required', 'min:3', 'regex:/[A-Z]/'],
+            'password' => 'required|min:3',
         ]);
-        $username = $validated['username'];
-        $password = $validated['password'];
 
-        // ✅ Masukkan NIM kamu di sini
-        $nim = 'I2455301223';
+        $username = $request->username;
+        $password = $request->password;
 
-        // --- LOGIKA LOGIN ---
-        if ($username == $nim && $password == $nim) {
-            // kalau username dan password sesuai NIM
-            return back()->with('success', 'Login berhasil!');
-        } else {
-            return back()->with('error', 'Username atau password salah!');
+        // login admin
+        if ($username === 'intan lestari' && $password === 'admin123') {
+            // Simpan username ke session
+            session(['username' => $username]);
+
+            // redirect ke dashboard admin
+            return redirect()->route('admin.dashboard');
         }
+
+        return back()->with('error', 'Username atau password salah!');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function showRegisterForm()
     {
-        //
+        return view('register-admin');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function register(Request $request)
     {
-        //
+        // Validasi input
+        $request->validate([
+            'nama'             => ['required', 'regex:/^[^\d]+$/'], // tidak boleh ada angka
+            'alamat'           => 'required|max:300',
+            'tanggal_lahir'    => 'required|date',
+            'username'         => 'required|min:4',
+            'password'         => [
+                'required',
+                'min:6',
+                'regex:/[A-Z]/', // Harus ada huruf kapital
+                'regex:/[0-9]/', // Harus ada angka
+            ],
+            'confirm_password' => 'required',
+        ]);
+
+        // Cek password dan confirm password
+        if ($request->password !== $request->confirm_password) {
+            return back()->withInput()->with('error', 'Confirm Password tidak sesuai');
+        }
+
+        // Redirect ke halaman login dengan flash message sukses
+        return redirect()->route('login.form')->with('success', 'Registrasi berhasil! Silahkan Login');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function logout()
     {
-        //
+        session()->flush(); // hapus semua session
+        return redirect()->route('login.form');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
 }

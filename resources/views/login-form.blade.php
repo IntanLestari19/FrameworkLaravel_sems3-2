@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
+    <title>Login Page - Aplikasi TBS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
         body {
             background-color: #f8f9fa;
@@ -24,7 +25,6 @@
 
         .card-header {
             background-color: #f05340;
-            /* Laravel Red */
             color: white;
             border-top-left-radius: 12px;
             border-top-right-radius: 12px;
@@ -43,13 +43,11 @@
         .btn-primary {
             border-radius: 8px;
             background-color: #f05340;
-            /* Laravel Red */
             border: none;
         }
 
         .btn-primary:hover {
             background-color: #d94734;
-            /* Darker Laravel Red */
         }
 
         .card-footer {
@@ -64,7 +62,6 @@
 
         a {
             color: #f05340;
-            /* Laravel Red */
             text-decoration: none;
         }
 
@@ -85,46 +82,49 @@
                         <p>Please login to your account</p>
                     </div>
                     <div class="card-body">
-                        {{-- ✅ Tampilkan pesan validasi --}}
+
+                        {{-- ✅ Tampilkan pesan error --}}
                         @if ($errors->any())
-                        <div class="alert alert-danger">
-                            <ul class="mb-0">
-                                @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
                         @endif
 
                         @if (session('error'))
-                        <div class="alert alert-danger text-center">
-                            {{ session('error') }}
-                        </div>
-                        @endif {{-- ✅ Ini yang tadi hilang --}}
-
-                        @if (session('success'))
-                        <div class="alert alert-success text-center">
-                            {{ session('success') }}
-                        </div>
+                            <div class="alert alert-danger text-center">
+                                {{ session('error') }}
+                            </div>
                         @endif
 
-                        <form action="{{ route('auth.login') }}" method="POST">
+                        @if (session('success'))
+                            <div class="alert alert-success text-center">
+                                {{ session('success') }}
+                            </div>
+                        @endif
+
+                        {{-- ✅ Action ke route login --}}
+                        <form action="{{ route('login.submit') }}" method="POST">
                             @csrf
                             <div class="mb-4">
                                 <label for="username" class="form-label">Username</label>
-                                <input type="text" name="username" class="form-control" id="username" placeholder="Enter your username">
+                                <input type="text" name="username" class="form-control" id="username" placeholder="Enter your username" required>
                             </div>
                             <div class="mb-4">
                                 <label for="password" class="form-label">Password</label>
-                                <input type="password" name="password" class="form-control" id="password" placeholder="Enter your password">
+                                <input type="password" name="password" class="form-control" id="password" placeholder="Enter your password" required>
                             </div>
                             <div class="d-grid">
                                 <button type="submit" class="btn btn-primary btn-block">Login</button>
                             </div>
                         </form>
+
                     </div>
                     <div class="card-footer">
-                        <p class="small-text">Don't have an account? <a href="/home">Sign up</a></p>
+                        <p class="small-text">Don't have an account? <a href="#">Sign up</a></p>
                     </div>
                 </div>
             </div>

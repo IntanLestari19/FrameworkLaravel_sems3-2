@@ -5,6 +5,10 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PelangganController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -36,3 +40,29 @@ Route::post('/signup', [HomeController::class, 'signup'])->name('home.signup');
 
 Route::get('/auth', [AuthController::class, 'index'])->name(name: 'auth');
 Route::post('/auth/login', [AuthController::class, 'login'])->name(name: 'auth.login');
+
+
+// Login Routes — hanya tampil kalau buka /login
+Route::get('/login', [AuthController::class, 'index'])->name('login.form');     // tampil form login
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');  // proses login
+
+
+// Register Routes
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register.form');
+Route::post('/auth/register', [AuthController::class, 'register'])->name('register.submit');
+
+// Admin Dashboard
+Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register.form');
+Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+
+//router asset admin
+Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+//route pelanggan
+Route::get('pelanggan', [PelangganController::class, 'index'])->name('pelanggan.list');
+
+//route tambah data dan simpan data pelanggan
+Route::get('pelanggan/create', [PelangganController::class, 'create'])->name('pelanggan.create');
+Route::post('pelanggan/store', [PelangganController::class, 'store'])->name('pelanggan.store');
